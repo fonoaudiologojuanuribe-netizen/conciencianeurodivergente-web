@@ -246,4 +246,39 @@ document.addEventListener("DOMContentLoaded", function () {
     // El navegador no soporta lectura en voz alta: se oculta el botón
     ttsButton.setAttribute("hidden", "hidden");
   }
+
+  // Aparición suave (fade-in) de tarjetas y secciones al llegar al
+  // scroll, una sola vez por elemento — no vuelve a ocultarse si se
+  // sube de nuevo, para no generar parpadeos al ir y volver con el
+  // scroll (molesto para TDAH/autismo). Es puramente progresivo: si no
+  // hay soporte de IntersectionObserver, o si la persona pidió "reducir
+  // movimiento" en su sistema, todo el contenido queda visible desde el
+  // principio, sin animación.
+  var prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    var revealTargets = document.querySelectorAll(
+      ".section-head, .card, .resource-item, .values-list li, " +
+        ".social-card, .cta-band, .faq-item, .course-card"
+    );
+    if (revealTargets.length) {
+      document.documentElement.classList.add("js-reveal-ready");
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealTargets.forEach(function (el) {
+        el.classList.add("reveal");
+        revealObserver.observe(el);
+      });
+    }
+  }
 });

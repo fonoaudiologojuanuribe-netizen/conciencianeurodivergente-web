@@ -15,10 +15,25 @@
   --color-teal: #2A9D8F;
   --color-teal-dark: #1F7A6E;
   --color-coral: #F4A261;
-  --color-coral-dark: #D97F3D;
+  /* #A35720 en vez del coral original (#D97F3D): como texto de enlace
+     (hover/foco) o como fondo de botón con texto blanco, el original
+     no llegaba al contraste AA (2.8–3.0:1); este sí (5.1–5.3:1). */
+  --color-coral-dark: #A35720;
   --color-yellow: #E9C46A;
   --color-lavender: #8E7CC3;
   --color-lavender-dark: #6C57A8;
+
+  /* Fondo del footer: SIEMPRE oscuro, sin importar el modo claro/oscuro
+     del sistema (el footer no cambia de esquema, es una franja fija).
+     No reutilizar --color-text aquí: en modo oscuro ese valor se vuelve
+     claro y el footer (con texto claro fijo) quedaría invisible. */
+  --color-footer-bg: #2B2B2B;
+
+  /* Color de enlace al pasar el mouse o enfocar con teclado. Se redefine
+     en modo oscuro más abajo porque el texto necesita tonos opuestos
+     de claridad según el fondo de la página (a diferencia de los
+     botones, este color va sobre el fondo general, no sobre uno fijo). */
+  --color-link-hover: #A35720;
 
   --radius-md: 16px;
   --radius-lg: 28px;
@@ -35,6 +50,7 @@
     --color-text: #F3EFEA;
     --color-text-soft: #D8D2CC;
     --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --color-link-hover: #FFA866;
   }
 }
 
@@ -49,6 +65,26 @@ html {
   * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* Aparición suave de cada página al cargar. Sin JavaScript ni soporte
+   de animaciones, el contenido queda igual de visible: no hay ningún
+   estado "oculto" fuera de la animación misma. */
+@keyframes fade-in-page { from { opacity: 0; } to { opacity: 1; } }
+body { animation: fade-in-page 0.4s ease; }
+
+/* Aparición suave (fade-in) de tarjetas y secciones al llegar con el
+   scroll — ver assets/js/main.js. ".reveal" solo se agrega por
+   JavaScript, así que sin JavaScript todo el contenido es visible
+   desde el principio (progresivo, nunca depende de JS para verse). */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 body {
   margin: 0;
   font-family: "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
@@ -61,7 +97,7 @@ body {
 img, svg { max-width: 100%; display: block; }
 
 a { color: var(--color-teal-dark); }
-a:hover, a:focus { color: var(--color-coral-dark); }
+a:hover, a:focus { color: var(--color-link-hover); }
 
 .container {
   max-width: var(--max-width);
@@ -130,7 +166,9 @@ a:hover, a:focus { color: var(--color-coral-dark); }
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--color-teal);
+  /* teal-dark, no teal: el teal original con texto blanco da 3.3:1,
+     bajo el mínimo AA (4.5:1) para texto; teal-dark da 5.2:1. */
+  background: var(--color-teal-dark);
   color: #fff !important;
   padding: 0.55rem 1rem;
   border-radius: 999px;
@@ -138,7 +176,7 @@ a:hover, a:focus { color: var(--color-coral-dark); }
   text-decoration: none;
   white-space: nowrap;
 }
-.nav-cta:hover, .nav-cta:focus { background: var(--color-teal-dark); }
+.nav-cta:hover, .nav-cta:focus { filter: brightness(0.88); }
 
 .nav-toggle {
   display: none;
@@ -380,7 +418,10 @@ section { padding: 3.5rem 0; }
 }
 .cta-band h2 { margin-top: 0; }
 .cta-band .btn-primary { background: #fff; color: var(--color-teal-dark) !important; }
-.cta-band .btn-primary:hover { background: var(--color-yellow); }
+/* Texto fijo oscuro en el hover (no var(--color-text)): sobre fondo
+   amarillo fijo, en modo oscuro var(--color-text) es casi blanco y el
+   texto desaparecería (1.5:1 de contraste). #2B2B2B da 8.5:1 siempre. */
+.cta-band .btn-primary:hover { background: var(--color-yellow); color: #2B2B2B !important; }
 
 /* Contacto */
 .contact-wrap {
@@ -440,7 +481,7 @@ section { padding: 3.5rem 0; }
 
 /* Footer */
 .site-footer {
-  background: var(--color-text);
+  background: var(--color-footer-bg);
   color: #F3EFEA;
   padding: 2.5rem 0 1.5rem;
   margin-top: 2rem;
@@ -525,7 +566,7 @@ section { padding: 3.5rem 0; }
   font-weight: 700;
   color: var(--color-teal-dark);
 }
-.back-link:hover, .back-link:focus { color: var(--color-coral-dark); }
+.back-link:hover, .back-link:focus { color: var(--color-link-hover); }
 
 /* Migas de pan visuales (reflejan el BreadcrumbList ya presente
    como datos estructurados en estas mismas páginas) */
@@ -557,7 +598,7 @@ section { padding: 3.5rem 0; }
   text-decoration: none;
   font-weight: 600;
 }
-.breadcrumbs a:hover, .breadcrumbs a:focus { color: var(--color-coral-dark); }
+.breadcrumbs a:hover, .breadcrumbs a:focus { color: var(--color-link-hover); }
 .breadcrumbs li[aria-current="page"] {
   color: var(--color-text-soft);
   font-weight: 600;
