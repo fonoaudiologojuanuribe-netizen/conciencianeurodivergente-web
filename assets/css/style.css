@@ -289,12 +289,16 @@ section { padding: 3.5rem 0; }
 .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.6rem; }
 .section-head p { color: var(--color-text-soft); }
 
-/* Grillas de tarjetas */
+/* Grillas de tarjetas. Flexbox en vez de grid: cuando el número de
+   tarjetas no es múltiplo exacto de las columnas que entran por fila
+   (ej. 5 o 6 tarjetas), evita que la última fila quede con huecos en
+   blanco — las tarjetas sobrantes se reparten el ancho disponible. */
 .grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
+.grid > * { flex: 1 1 250px; }
 
 .card {
   background: var(--color-surface);
@@ -312,12 +316,13 @@ section { padding: 3.5rem 0; }
 .card p { margin: 0; color: var(--color-text-soft); font-size: 0.98rem; }
 
 /* Valores */
-.values-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
+.values-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
 .values-list li {
   background: var(--color-surface);
   border-radius: var(--radius-md);
   padding: 1.1rem 1.2rem;
   box-shadow: var(--shadow-soft);
+  flex: 1 1 220px;
 }
 .values-list strong { color: var(--color-teal-dark); display: block; margin-bottom: 0.2rem; }
 
