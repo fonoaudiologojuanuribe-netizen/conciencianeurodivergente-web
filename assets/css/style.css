@@ -432,6 +432,11 @@ section { padding: 3.5rem 0; }
   z-index: 200;
 }
 .whatsapp-float:hover, .whatsapp-float:focus { background: #1DA851; }
+/* En celulares el botón tapaba texto de párrafos largos (ej. en donar.html);
+   se achica manteniendo el mínimo de 44px recomendado para el tamaño de toque. */
+@media (max-width: 480px) {
+  .whatsapp-float { width: 48px; height: 48px; font-size: 1.3rem; }
+}
 
 /* Footer */
 .site-footer {
@@ -656,6 +661,9 @@ section { padding: 3.5rem 0; }
 }
 .tts-float:hover, .tts-float:focus { background: var(--color-lavender-dark); }
 .tts-float[aria-pressed="true"] { background: var(--color-lavender-dark); }
+@media (max-width: 480px) {
+  .tts-float { width: 48px; height: 48px; font-size: 1.15rem; }
+}
 
 /* Segunda CTA de navegación (Donar), en color coral para diferenciarla
    del CTA principal "Contáctanos" (teal) */
