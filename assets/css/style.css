@@ -40,18 +40,11 @@
   --shadow-soft: 0 6px 20px rgba(43, 43, 43, 0.08);
 
   --max-width: 1160px;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #201C24;
-    --color-bg-alt: #2A2530;
-    --color-surface: #2E2833;
-    --color-text: #F3EFEA;
-    --color-text-soft: #D8D2CC;
-    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
-    --color-link-hover: #FFA866;
-  }
+  /* El sitio usa siempre esta paleta clara (fondos crema, según la guía
+     de marca), sin un esquema oscuro alternativo: así se ve igual para
+     toda visita, sin importar el modo del dispositivo. */
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
