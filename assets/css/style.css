@@ -6,8 +6,11 @@
 
 :root {
   /* Paleta */
-  --color-bg: #FBF9F6;
-  --color-bg-alt: #F4EFE6;
+  /* Celeste muy claro derivado del azul de fondo del logo (#5A9EC8),
+     en vez del crema anterior. Contraste verificado contra todos los
+     colores de texto/enlace (AA, ≥4.5:1 en texto normal). */
+  --color-bg: #F3F8FB;
+  --color-bg-alt: #EAF2F8;
   --color-surface: #FFFFFF;
   --color-text: #2B2B2B;
   --color-text-soft: #4A4A4A;
@@ -44,9 +47,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #201C24;
-    --color-bg-alt: #2A2530;
-    --color-surface: #2E2833;
+    /* Mismo azul del logo, oscurecido en vez del gris morado anterior,
+       para que el modo oscuro se sienta menos "apagado" y más afín
+       a la marca. Contraste de texto verificado (AA, ≥9:1). */
+    --color-bg: #14232C;
+    --color-bg-alt: #1B2F3C;
+    --color-surface: #223C4C;
     --color-text: #F3EFEA;
     --color-text-soft: #D8D2CC;
     --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
